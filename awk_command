@@ -1,0 +1,13 @@
+awk -F'|' '
+   NF == 8 {
+     gsub(/^ +| +$/, "", $3)
+     gsub(/^ +| +$/, "", $4)
+     gsub(/^ +| +$/, "", $6)
+     gsub(/^ +| +$/, "", $8)
+     if ($3 == "Mars" && $4 == "Completed") {
+       d = $6 + 0
+       if (d > m) { m = d; c = $8 }
+     }
+   }
+   END { print "Duration:", m, "days"; print "Security Code:", c }
+   ' <space_mission_log_file_path>
